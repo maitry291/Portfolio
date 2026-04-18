@@ -7,7 +7,7 @@ import { useRef } from "react";
 const socialLinks = [
   {
     name: "GitHub",
-    href: "https://github.com/",
+    href: "https://github.com/maitry291",
     icon: (
       <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
         <path
@@ -20,7 +20,7 @@ const socialLinks = [
   },
   {
     name: "LinkedIn",
-    href: "https://linkedin.com/in/",
+    href: "https://www.linkedin.com/in/maitry-makwana/",
     icon: (
       <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
         <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
@@ -29,7 +29,7 @@ const socialLinks = [
   },
   {
     name: "Email",
-    href: "mailto:hello@example.com",
+    href: "mailto:maitrymakwana196@gmail.com",
     icon: (
       <svg
         className="w-5 h-5"
@@ -42,6 +42,25 @@ const socialLinks = [
           strokeLinejoin="round"
           strokeWidth={1.5}
           d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+        />
+      </svg>
+    ),
+  },
+  {
+    name: "Phone",
+    href: "tel:+919687482595",
+    icon: (
+      <svg
+        className="w-5 h-5"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={1.5}
+          d="M3 5a2 2 0 012-2h2.28a2 2 0 011.9 1.368l1.04 3.12a2 2 0 01-.45 2.047l-1.316 1.317a16.04 16.04 0 006.828 6.828l1.317-1.316a2 2 0 012.047-.45l3.12 1.04A2 2 0 0121 16.72V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
         />
       </svg>
     ),
@@ -67,8 +86,8 @@ export default function Contact() {
             Let&apos;s work together
           </h2>
           <p className="text-[#a1a1aa] text-lg mb-10 leading-relaxed">
-            I&apos;m always open to discussing new opportunities, interesting
-            projects, or just having a chat about technology and code.
+            Open to software engineering opportunities where performance,
+            backend depth, and product ownership matter.
           </p>
         </motion.div>
 
@@ -79,12 +98,12 @@ export default function Contact() {
           className="mb-12"
         >
           <motion.a
-            href="mailto:hello@example.com"
+            href="mailto:maitrymakwana196@gmail.com"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#a78bfa] to-[#60a5fa] text-[#0a0a0a] font-medium rounded-full hover:opacity-90 transition-opacity text-lg"
+            className="inline-flex items-center gap-2 px-8 py-4 bg-linear-to-r from-[#a78bfa] to-[#60a5fa] text-[#0a0a0a] font-medium rounded-full hover:opacity-90 transition-opacity text-lg"
           >
-            Say Hello
+            Email Maitry
             <svg
               className="w-5 h-5"
               fill="none"
@@ -111,8 +130,10 @@ export default function Contact() {
             <motion.a
               key={link.name}
               href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={link.href.startsWith("http") ? "_blank" : undefined}
+              rel={
+                link.href.startsWith("http") ? "noopener noreferrer" : undefined
+              }
               whileHover={{ scale: 1.1, y: -2 }}
               whileTap={{ scale: 0.95 }}
               className="w-12 h-12 rounded-full bg-[#141414] border border-[#262626] flex items-center justify-center text-[#a1a1aa] hover:text-[#fafafa] hover:border-[#363636] transition-colors duration-300"
@@ -121,6 +142,16 @@ export default function Contact() {
               {link.icon}
             </motion.a>
           ))}
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="mt-8 text-sm text-[#a1a1aa] space-y-2"
+        >
+          <p>maitrymakwana196@gmail.com</p>
+          <p>+91 9687482595</p>
         </motion.div>
       </div>
     </section>

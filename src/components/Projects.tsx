@@ -7,49 +7,66 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 
 const projects = [
   {
-    title: "Financial Management App",
+    title: "Finsible",
     description:
-      "A comprehensive financial management application for tracking expenses, budgeting, and financial planning. Features real-time data sync and intuitive dashboard.",
+      "Personal finance platform with a web app and backend service focused on secure auth, smooth large-data UX, and accurate settlement logic.",
     longDescription:
-      "Built with a focus on user experience and performance. Implements secure authentication, real-time data synchronization, and a clean, intuitive interface for managing personal finances.",
+      "Built with React, TanStack Query, Spring Boot, and PostgreSQL. Designed for high-volume financial data workflows with optimized caching, optimistic updates, and secure session handling.",
+    highlights: [
+      "Decoupled server and UI state using TanStack Query with caching and optimistic updates to reduce redundant network fetches.",
+      "Engineered infinite scrolling, offset pagination, and debouncing hooks for large datasets without UI jank.",
+      "Replaced localStorage auth with OAuth 2.0 + Google Sign-In, HTTP-only secure cookies, and signed JWTs.",
+      "Built a FIFO settlement engine with a 3-tier relational schema and immutable audit logging.",
+    ],
     tech: [
       "React",
+      "TanStack Query",
       "Tailwind CSS",
       "Spring Boot",
       "PostgreSQL",
-      "MapStruct",
+      "OAuth 2.0",
       "JWT",
     ],
-    status: "In Development",
+    status: "Ongoing",
     featured: true,
     color: "#a78bfa",
     metrics: [
-      { label: "API Endpoints", value: "25+" },
-      { label: "Components", value: "40+" },
-      { label: "Test Coverage", value: "80%" },
+      { label: "User Experience", value: "Infinite Scroll" },
+      { label: "Auth", value: "OAuth 2.0 + JWT" },
+      { label: "Settlement", value: "FIFO Engine" },
     ],
+    projectUrl: "https://github.com/finsible",
+    repoUrl: "https://github.com/finsible",
   },
   {
-    title: "Portfolio Website",
+    title: "Config Migration Utility",
     description:
-      "The website you're currently viewing. Built with Next.js, Tailwind CSS, and Framer Motion for smooth animations.",
-    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
-    status: "Live",
+      "Designed and built a migration utility that automated customer config migrations from legacy structures to versioned configurations.",
+    longDescription:
+      "Built at o9 Solutions by owning schema design, API layer, and version control logic. Reduced migration cycles from days of manual effort to hours and won CTO's Favorite at the company hackathon.",
+    tech: ["Java", "Spring Boot", "REST APIs", "Versioned Configs"],
+    status: "CTO's Favorite",
     featured: false,
     color: "#60a5fa",
+    projectUrl:
+      "https://drive.google.com/file/d/1dlHR8KC4vbnad4CxsUowur6ee4dAegK4/view?usp=sharing",
   },
   {
-    title: "More Coming Soon",
+    title: "Aurora Crypto Benchmarking",
     description:
-      "Currently working on exciting new projects. Stay tuned for updates!",
-    tech: ["???"],
-    status: "Upcoming",
+      "Benchmarked encryption libraries and SIMD test workloads for AWS Aurora storage to improve secure read/write performance.",
+    longDescription:
+      "Internship project at Amazon that validated approximately 10-12% write latency and 4% read latency improvements in EC2 pre-production environments.",
+    tech: ["AWS Aurora", "SIMD", "EC2", "Performance Testing"],
+    status: "Internship Project",
     featured: false,
     color: "#34d399",
+    projectUrl:
+      "https://drive.google.com/file/d/1jdU_eNEsqGaE5HaQQb4TLL5_ymPXpkOB/view?usp=sharing",
   },
 ];
 
@@ -64,7 +81,6 @@ function ProjectCard({
   isInView: boolean;
 }) {
   const cardRef = useRef<HTMLDivElement>(null);
-  const [isHovered, setIsHovered] = useState(false);
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -87,10 +103,15 @@ function ProjectCard({
   };
 
   const handleMouseLeave = () => {
-    setIsHovered(false);
     x.set(0);
     y.set(0);
   };
+
+  const primaryUrl = project.projectUrl ?? project.repoUrl;
+  const secondaryUrl =
+    project.repoUrl && project.repoUrl !== primaryUrl
+      ? project.repoUrl
+      : undefined;
 
   if (project.featured) {
     return (
@@ -103,10 +124,9 @@ function ProjectCard({
         <motion.div
           ref={cardRef}
           onMouseMove={handleMouseMove}
-          onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={handleMouseLeave}
           style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-          className="relative bg-gradient-to-br from-[#141414] to-[#0a0a0a] border border-[#262626] rounded-3xl p-8 md:p-10 overflow-hidden group hover:border-[#363636] transition-colors duration-500"
+          className="relative bg-linear-to-br from-[#141414] to-[#0a0a0a] border border-[#262626] rounded-3xl p-8 md:p-10 overflow-hidden group hover:border-[#363636] transition-colors duration-500"
         >
           {/* Animated gradient border on hover */}
           <motion.div
@@ -166,6 +186,19 @@ function ProjectCard({
                 </motion.p>
               )}
 
+              {project.highlights?.length ? (
+                <motion.ul
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={isInView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ delay: 0.75 }}
+                  className="text-[#a1a1aa]/80 text-sm leading-relaxed mb-6 list-disc pl-5 space-y-2"
+                >
+                  {project.highlights.map((highlight) => (
+                    <li key={highlight}>{highlight}</li>
+                  ))}
+                </motion.ul>
+              ) : null}
+
               {/* Tech stack */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -193,44 +226,55 @@ function ProjectCard({
                 transition={{ delay: 1 }}
                 className="flex gap-4"
               >
-                <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="px-6 py-3 bg-gradient-to-r from-[#a78bfa] to-[#60a5fa] text-[#0a0a0a] font-medium rounded-xl flex items-center gap-2 hover:shadow-lg hover:shadow-[#a78bfa]/25 transition-shadow"
-                >
-                  <svg
-                    className="w-5 h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
+                {primaryUrl ? (
+                  <motion.a
+                    href={primaryUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="px-6 py-3 bg-linear-to-r from-[#a78bfa] to-[#60a5fa] text-[#0a0a0a] font-medium rounded-xl flex items-center gap-2 hover:shadow-lg hover:shadow-[#a78bfa]/25 transition-shadow"
                   >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                    />
-                  </svg>
-                  View Project
-                </motion.button>
-                <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="px-6 py-3 border border-[#262626] text-[#fafafa] font-medium rounded-xl flex items-center gap-2 hover:bg-[#141414] hover:border-[#363636] transition-all"
-                >
-                  <svg
-                    className="w-5 h-5"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
+                    <svg
+                      className="w-5 h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                      />
+                    </svg>
+                    {project.projectUrl ? "View Project" : "View Repository"}
+                  </motion.a>
+                ) : null}
+
+                {secondaryUrl ? (
+                  <motion.a
+                    href={secondaryUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="px-6 py-3 border border-[#262626] text-[#fafafa] font-medium rounded-xl flex items-center gap-2 hover:bg-[#141414] hover:border-[#363636] transition-all"
                   >
-                    <path
-                      fillRule="evenodd"
-                      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                  Source Code
-                </motion.button>
+                    <svg
+                      className="w-5 h-5"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                    Source Code
+                  </motion.a>
+                ) : null}
               </motion.div>
             </div>
 
@@ -239,7 +283,7 @@ function ProjectCard({
               initial={{ opacity: 0, x: 40 }}
               animate={isInView ? { opacity: 1, x: 0 } : {}}
               transition={{ delay: 0.6 }}
-              className="hidden md:block w-72 flex-shrink-0"
+              className="hidden md:block w-72 shrink-0"
             >
               <div className="bg-[#0a0a0a] border border-[#262626] rounded-2xl p-6 space-y-4">
                 <div className="flex items-center gap-2 mb-4">
@@ -248,7 +292,7 @@ function ProjectCard({
                   <div className="w-3 h-3 rounded-full bg-[#28c840]" />
                 </div>
 
-                {project.metrics?.map((metric, i) => (
+                {project.metrics?.map((metric) => (
                   <div
                     key={metric.label}
                     className="flex justify-between items-center"
@@ -265,7 +309,7 @@ function ProjectCard({
                 <div className="pt-4 border-t border-[#262626]">
                   <div className="flex items-center gap-2 text-sm text-[#a1a1aa]">
                     <div className="w-2 h-2 rounded-full bg-[#34d399] animate-pulse" />
-                    Actively developing
+                    Production-focused
                   </div>
                 </div>
               </div>
@@ -291,7 +335,6 @@ function ProjectCard({
       <motion.div
         ref={cardRef}
         onMouseMove={handleMouseMove}
-        onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={handleMouseLeave}
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
         className="relative bg-[#141414] border border-[#262626] rounded-2xl p-6 h-full group hover:border-[#363636] transition-all duration-300 overflow-hidden"
@@ -316,24 +359,45 @@ function ProjectCard({
             >
               {project.status}
             </span>
-            <motion.div
-              whileHover={{ scale: 1.1, rotate: 45 }}
-              className="w-8 h-8 rounded-lg bg-[#1a1a1a] flex items-center justify-center cursor-pointer"
-            >
-              <svg
-                className="w-4 h-4 text-[#a1a1aa]"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
+            {primaryUrl ? (
+              <motion.a
+                href={primaryUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.1, rotate: 45 }}
+                className="w-8 h-8 rounded-lg bg-[#1a1a1a] flex items-center justify-center"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                />
-              </svg>
-            </motion.div>
+                <svg
+                  className="w-4 h-4 text-[#a1a1aa]"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                  />
+                </svg>
+              </motion.a>
+            ) : (
+              <div className="w-8 h-8 rounded-lg bg-[#1a1a1a] flex items-center justify-center opacity-40">
+                <svg
+                  className="w-4 h-4 text-[#a1a1aa]"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                  />
+                </svg>
+              </div>
+            )}
           </div>
 
           <h3 className="text-xl font-semibold mb-3 group-hover:text-[#a78bfa] transition-colors">
@@ -402,8 +466,9 @@ export default function Projects() {
             Things I&apos;ve built
           </h2>
           <p className="text-[#a1a1aa] max-w-2xl mx-auto">
-            A selection of projects I&apos;ve worked on. Each one taught me
-            something new.
+            Selected product and platform work spanning secure finance flows,
+            enterprise migration tooling, and low-level performance
+            benchmarking.
           </p>
         </motion.div>
 
@@ -428,7 +493,7 @@ export default function Projects() {
         >
           <p className="text-[#a1a1aa] mb-4">Want to see more of my work?</p>
           <motion.a
-            href="https://github.com/"
+            href="https://github.com/maitry291"
             target="_blank"
             rel="noopener noreferrer"
             whileHover={{ scale: 1.02 }}
@@ -442,7 +507,7 @@ export default function Projects() {
                 clipRule="evenodd"
               />
             </svg>
-            View All on GitHub
+            View GitHub Profile
           </motion.a>
         </motion.div>
       </div>

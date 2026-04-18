@@ -13,22 +13,24 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Maitry Makwana | Full Stack Developer",
+  title: "Maitry Makwana | Software Engineer",
   description:
-    "Full Stack Developer specializing in React, Java Spring Boot, and building scalable web applications.",
+    "Software Engineer focused on performance-driven design, backend depth, and end-to-end delivery across enterprise and full-stack products.",
   keywords: [
+    "Software Engineer",
     "Full Stack Developer",
     "React",
     "Java",
     "Spring Boot",
-    "Web Developer",
-    "Software Engineer",
+    "TanStack Query",
+    "PostgreSQL",
+    "Azure DevOps",
   ],
   authors: [{ name: "Maitry Makwana" }],
   openGraph: {
-    title: "Maitry Makwana | Full Stack Developer",
+    title: "Maitry Makwana | Software Engineer",
     description:
-      "Full Stack Developer specializing in React, Java Spring Boot, and building scalable web applications.",
+      "Software Engineer focused on performance-driven design, backend depth, and end-to-end delivery across enterprise and full-stack products.",
     type: "website",
   },
 };
@@ -41,6 +43,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body
+        suppressHydrationWarning
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#0a0a0a] text-[#fafafa]`}
       >
         <div className="noise-overlay" aria-hidden="true" />

@@ -7,32 +7,53 @@ import { useRef } from "react";
 const experiences = [
   {
     type: "work",
-    title: "Full Stack Developer",
+    title: "Software Engineer 1",
     organization: "o9 Solutions",
-    location: "India",
-    period: "2024 - Present",
-    description:
-      "Building scalable applications and working on end-to-end features using React and Java Spring Boot.",
+    location: "Bangalore, India",
+    period: "Apr 2026 - Present",
+    highlights: [
+      "Promoted from Associate Software Engineer to Software Engineer 1 in April 2026.",
+      "Lead end-to-end backend delivery for enterprise platform workflows used by Apple, Nike, and Samsung.",
+      "Drive platform reliability and release quality through test strategy and CI improvements.",
+    ],
     current: true,
   },
   {
     type: "work",
-    title: "Software Development Intern",
+    title: "Associate Software Engineer",
+    organization: "o9 Solutions",
+    location: "Bangalore, India",
+    period: "May 2024 - Mar 2026",
+    highlights: [
+      "Architected and built a config migration utility with schema, API layer, and version control logic; reduced migration effort from days to hours and won CTO's Favorite at the company hackathon.",
+      "Optimized cross-tenant configuration packaging on a multi-tenant platform, resolving memory bottlenecks and reducing memory usage by 22%.",
+      "Authored 100+ integration tests, increasing code coverage by 35% and improving build stability before release cycles.",
+      "Refactored CI pipeline test execution strategy, reducing build deployment time by 60% and removing redundant test runs.",
+    ],
+    current: false,
+  },
+  {
+    type: "work",
+    title: "Software Development Engineer Intern",
     organization: "Amazon",
     location: "Bangalore, India",
-    period: "2023",
-    description:
-      "Worked on impactful projects during summer internship, gaining experience in large-scale systems.",
+    period: "May 2023 - Jul 2023",
+    highlights: [
+      "Evaluated cryptographic libraries for AWS Aurora data-at-rest encryption and identified an option with approximately 29% fewer processing cycles per byte.",
+      "Designed SIMD-accelerated benchmark workloads to surface data-level parallelism opportunities for final library selection.",
+      "Validated 10-12% write-latency and 4% read-latency improvements in EC2-based pre-production testing without compromising security.",
+    ],
     current: false,
   },
   {
     type: "education",
-    title: "B.Tech in Computer Science Engineering",
-    organization: "National Institute of Technology Karnataka",
+    title: "B.Tech in Computer Science and Engineering",
+    organization: "National Institute of Technology Karnataka, Surathkal",
     location: "Surathkal, India",
-    period: "2020 - 2024",
-    description:
-      "Graduated with a strong foundation in computer science, data structures, algorithms, and software engineering.",
+    period: "Graduated May 2024",
+    highlights: [
+      "Built strong computer science fundamentals across DSA, software engineering, and systems-oriented problem solving.",
+    ],
     current: false,
   },
 ];
@@ -58,7 +79,7 @@ export default function Experience() {
 
         <div className="relative">
           {/* Timeline line */}
-          <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-[#a78bfa] via-[#60a5fa] to-transparent md:transform md:-translate-x-1/2" />
+          <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-linear-to-b from-[#a78bfa] via-[#60a5fa] to-transparent md:transform md:-translate-x-1/2" />
 
           {experiences.map((exp, index) => (
             <motion.div
@@ -76,7 +97,7 @@ export default function Experience() {
               <div
                 className={`absolute left-0 md:left-1/2 top-2 w-3 h-3 rounded-full transform -translate-x-1/2 ${
                   exp.current
-                    ? "bg-gradient-to-r from-[#a78bfa] to-[#60a5fa] shadow-lg shadow-[#a78bfa]/50"
+                    ? "bg-linear-to-r from-[#a78bfa] to-[#60a5fa] shadow-lg shadow-[#a78bfa]/50"
                     : "bg-[#262626] border-2 border-[#363636]"
                 }`}
               />
@@ -108,9 +129,11 @@ export default function Experience() {
                 <p className="text-[#a1a1aa] text-xs mb-3">
                   {exp.location} • {exp.period}
                 </p>
-                <p className="text-[#a1a1aa] text-sm leading-relaxed">
-                  {exp.description}
-                </p>
+                <ul className="text-[#a1a1aa] text-sm leading-relaxed list-disc pl-5 space-y-2">
+                  {exp.highlights.map((highlight) => (
+                    <li key={highlight}>{highlight}</li>
+                  ))}
+                </ul>
               </div>
             </motion.div>
           ))}

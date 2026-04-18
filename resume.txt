@@ -1,0 +1,178 @@
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[colorlinks = false,
+            linkcolor = red,
+            urlcolor  = blue,
+            citecolor = blue,
+            anchorcolor = blue]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+\usepackage[margin=0.5in, top=0.3in]{geometry}
+\setlength{\multicolsep}{-3.0pt}
+\setlength{\columnsep}{-1pt}
+\input{glyphtounicode}
+
+%----------FONT OPTIONS----------
+\usepackage{charter}
+
+\hypersetup{pdfborder = 0 0 0}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-6pt}\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-3pt}]
+
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item{
+    {#1 \vspace{-1pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-6pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \textbf{\small #2}\\
+    \end{tabular*}\vspace{-6pt}
+}
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.15in]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-6pt}}
+
+\begin{document}
+
+% Header
+\begin{center}
+    {\huge\scshape Maitry Makwana} \\ \vspace{2pt}
+    \small
+    \raisebox{-0.1\height}\faPhone\ +91 9687482595 ~
+    \href{mailto:maitrymakwana196@gmail.com}{\faEnvelope\ maitrymakwana196@gmail.com} ~
+    \href{https://www.linkedin.com/in/maitry-makwana/}{\faLinkedin\ maitry-makwana} ~
+    \href{https://github.com/maitry291}{\faGithub\ maitry291}
+\end{center}
+
+\vspace{-10pt}
+
+%-----------SUMMARY-----------
+\section{Summary}
+\begin{itemize}[leftmargin=0in, label={}]
+  {\item{
+    Software Engineer who prioritizes depth over speed — focused on performance-driven design, and end-to-end ownership. Two years shipping production code across enterprise infrastructure and building full-stack products from scratch.
+  }}
+\end{itemize}
+
+\vspace{-10pt}
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0in, label={}]
+    {\item{
+     \textbf{Languages \& Databases}{: Java, JavaScript, TypeScript, HTML, CSS, SQL, MySQL, PostgreSQL} \\
+     \vspace{1pt}
+     \textbf{Frameworks \& Libraries}{: Spring Boot, ReactJS, TanStack Query, Tailwind CSS} \\
+     \vspace{1pt}
+     \textbf{DevOps \& Tools}{: Git, CI/CD Pipelines, Azure DevOps, GitHub Copilot, AWS (EC2)} \\
+     \vspace{1pt}
+     \textbf{Core Competencies}{: Data Structures \& Algorithms, REST APIs, Object-Oriented Programming, OAuth 2.0, System Design}
+    }}
+ \end{itemize}
+
+\vspace{-10pt}
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+      \resumeSubheading
+      {o9 Solutions}{May 2024 -- Present}
+      {Software Engineer 1}{Bangalore, India}
+      \resumeItemListStart
+        \resumeItem{Architected and built a \textbf{config migration utility} --- designing the schema, API layer, and version control logic --- that automated customer migrations from legacy to versioned configs, reducing migration time from \textbf{days of manual effort to hours}; awarded \textbf{CTO's Favorite} at company-wide hackathon.}
+        \resumeItem{Optimized the configuration packaging feature used to port configs across tenants on o9's multi-tenant platform, resolving memory bottlenecks and reducing overall memory consumption by \textbf{22\%}.}
+        \resumeItem{Authored \textbf{100+ integration tests} that expanded code coverage by \textbf{35\%}, reinforcing build stability and reducing pre-release failure rates across the enterprise platform.}
+        \resumeItem{Refactored CI pipeline test execution strategy, cutting build deployment time by \textbf{60\%} and eliminating redundant test runs that were blocking engineer throughput.}
+        \resumeItem{Developed and maintained core backend features powering daily supply chain operations for \textbf{Apple, Nike}, and \textbf{Samsung} on o9's enterprise platform, owning end-to-end delivery across feature development, code review, and technical documentation.}
+    \resumeItemListEnd
+
+    \resumeSubheading
+    {\href{https://drive.google.com/file/d/1jdU_eNEsqGaE5HaQQb4TLL5_ymPXpkOB/view?usp=sharing}{Amazon}}{May 2023 -- July 2023}
+      {Software Development Engineer Intern}{Bangalore, India}
+      \resumeItemListStart
+        \resumeItem{Evaluated and benchmarked cryptographic libraries for the \textbf{AWS Aurora} storage system to optimize \textbf{data-at-rest encryption}, identifying a solution that achieved an approximate \textbf{29\% reduction in processing cycles} per byte.}
+        \resumeItem{Designed SIMD-accelerated test workloads leveraging modern CPU vector instructions to expose data-level parallelism opportunities, directly informing the final library selection.}
+        \resumeItem{Validated a \textbf{10--12\% latency improvement} for write operations and a \textbf{4\% improvement} for read requests through rigorous performance testing on \textbf{EC2-based pre-production environments}, with no compromise to system security.}
+    \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {National Institute of Technology Karnataka, Surathkal}{May 2024}
+      {B.Tech in Computer Science and Engineering}{}
+   \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Projects}
+\resumeSubHeadingListStart
+    \resumeSubheading
+         {Finsible --- {\small{Personal Finance Platform (Web App + Backend Service)}}}
+         {\href{https://github.com/finsible}{github.com/finsible}}
+         {React, Tailwind CSS, Spring Boot, PostgreSQL, OAuth 2.0, JWT}
+         {Ongoing}
+          \resumeItemListStart
+            \resumeItem{Decoupled server and UI state using \textbf{React} and \textbf{TanStack Query} with intelligent caching and optimistic updates, eliminating redundant network fetches across route changes and data mutations.}
+            \resumeItem{Engineered \textbf{infinite scrolling}, dynamic offset pagination, and custom React debouncing hooks to render large financial datasets without UI jank, cutting unnecessary network payload on each request.}
+            \resumeItem{Replaced legacy LocalStorage authentication with a hardened \textbf{OAuth 2.0 + Google Sign-In} flow via Spring Security, using \textbf{HTTP-only secure cookies} and cryptographically signed \textbf{JWTs} to eliminate XSS attack surface and server-side session overhead.}
+            \resumeItem{Designed a \textbf{FIFO Settlement Engine} in Spring Boot backed by a \textbf{3-tier relational schema}, built for accurate, race-condition-free reconciliation of shared debts with immutable audit logging.}
+        \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+%-----------AWARDS-----------
+\section{Awards \& Certifications}
+   \resumeItemListStart
+        \resumeItem{\textbf{o9 Hackathon Winner --- CTO's Favorite} $|$ {\href{https://drive.google.com/file/d/1dlHR8KC4vbnad4CxsUowur6ee4dAegK4/view?usp=sharing}{\small Link}}}
+        \vspace{-4pt}
+        \resumeItem{\textbf{o9 Solutions Spot Award} $|$ {\href{https://drive.google.com/file/d/1Mevbd5DWDoes1iZ_RoSPWGc2SNwGklb5/view?usp=sharing}{\small Link}}}
+        \vspace{-4pt}
+        \resumeItem{\textbf{Flipkart Runway --- Season 2} $|$ {\href{https://drive.google.com/file/d/10xEYEo0GCFCO6o8LMUhhY9jsI_sGBn3Q/view?usp=sharing}{\small Link}}}
+        \vspace{-4pt}
+        \resumeItem{\textbf{MyCaptain Java Programming Workshop} $|$ {\href{https://drive.google.com/file/d/1G7uEnt3jALLqcluVkQ9N-4-DCPpfYwUmZ/view?usp=sharing}{\small Link}}}
+    \resumeItemListEnd
+
+\end{document}

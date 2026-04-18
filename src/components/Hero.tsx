@@ -5,10 +5,10 @@ import { useEffect, useState, useRef } from "react";
 import MagneticButton from "./MagneticButton";
 
 const roles = [
-  "Full Stack Developer",
-  "Problem Solver",
-  "Clean Code Enthusiast",
-  "Lifelong Learner",
+  "Software Engineer 1",
+  "Performance-Driven Builder",
+  "Full-Stack Product Engineer",
+  "End-to-End Owner",
 ];
 
 // Character animation component
@@ -86,7 +86,7 @@ function FloatingShapes() {
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.div
-        className="absolute bottom-40 left-[20%] w-12 h-12 bg-gradient-to-br from-[#a78bfa]/10 to-[#60a5fa]/10 rounded-lg"
+        className="absolute bottom-40 left-[20%] w-12 h-12 bg-linear-to-br from-[#a78bfa]/10 to-[#60a5fa]/10 rounded-lg"
         animate={{
           rotate: [0, -180, -360],
           x: [0, 20, 0],
@@ -225,14 +225,14 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 1 }}
           className="relative max-w-2xl mx-auto mb-12"
         >
-          <div className="absolute -left-4 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-[#a78bfa] to-transparent hidden md:block" />
+          <div className="absolute -left-4 top-0 bottom-0 w-px bg-linear-to-b from-transparent via-[#a78bfa] to-transparent hidden md:block" />
           <p className="text-[#a1a1aa] text-base md:text-lg leading-relaxed md:pl-6">
-            Building{" "}
+            Software Engineer focused on{" "}
             <span className="text-[#fafafa] font-medium">
-              elegant solutions
+              performance-driven design
             </span>{" "}
-            with clean, maintainable code. Currently crafting impactful
-            applications at{" "}
+            and end-to-end ownership. Over 2 years shipping production
+            enterprise infrastructure and full-stack products from scratch at{" "}
             <span className="text-[#a78bfa] font-medium">o9 Solutions</span>.
           </p>
         </motion.div>
@@ -242,11 +242,11 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 1.2 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+          className="relative z-20 flex flex-col sm:flex-row gap-4 justify-center items-center"
         >
           <MagneticButton
             href="#projects"
-            className="group relative px-8 py-4 bg-gradient-to-r from-[#a78bfa] to-[#60a5fa] text-[#0a0a0a] font-medium rounded-full overflow-hidden"
+            className="group inline-flex items-center justify-center relative px-8 py-4 bg-[#7f6df2] bg-linear-to-r from-[#a78bfa] to-[#60a5fa] text-[#fafafa] font-semibold rounded-full border border-[#9989ff] shadow-[0_10px_26px_rgba(127,109,242,0.32)] overflow-hidden"
           >
             <span className="relative z-10 flex items-center gap-2">
               View My Work
@@ -270,7 +270,7 @@ export default function Hero() {
 
           <MagneticButton
             href="#contact"
-            className="group px-8 py-4 border border-[#262626] text-[#fafafa] font-medium rounded-full hover:bg-[#141414] hover:border-[#363636] transition-all duration-300"
+            className="group inline-flex items-center justify-center px-8 py-4 border border-[#4a5468] bg-[#141a24]/90 text-[#fafafa] font-semibold rounded-full hover:bg-[#192131] hover:border-[#677691] transition-all duration-300"
           >
             <span className="flex items-center gap-2">
               Let&apos;s Talk
@@ -289,7 +289,7 @@ export default function Hero() {
           <span className="text-xs uppercase tracking-widest">Tech Stack</span>
           <div className="h-px w-12 bg-[#262626]" />
           <div className="flex gap-4 text-sm font-mono">
-            {["React", "Spring Boot", "PostgreSQL"].map((tech, i) => (
+            {["Java", "Spring Boot", "React", "PostgreSQL"].map((tech, i) => (
               <motion.span
                 key={tech}
                 initial={{ opacity: 0, y: 10 }}

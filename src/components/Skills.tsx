@@ -1,64 +1,58 @@
 "use client";
 
-import {
-  motion,
-  useInView,
-  useMotionValue,
-  useSpring,
-  useTransform,
-} from "framer-motion";
-import { useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import TiltCard from "./TiltCard";
 import Marquee from "./Marquee";
 
 const skillCategories = [
   {
-    title: "Frontend",
-    icon: "🎨",
+    title: "Languages",
+    icon: "💻",
     skills: [
-      { name: "React", level: 90 },
-      { name: "TypeScript", level: 85 },
-      { name: "Tailwind CSS", level: 90 },
-      { name: "Next.js", level: 80 },
-      { name: "HTML/CSS", level: 95 },
+      { name: "Java", level: 92 },
+      { name: "JavaScript", level: 86 },
+      { name: "TypeScript", level: 84 },
+      { name: "SQL", level: 88 },
+      { name: "HTML/CSS", level: 85 },
     ],
     color: "#a78bfa",
     gradient: "from-[#a78bfa] to-[#60a5fa]",
   },
   {
-    title: "Backend",
+    title: "Frameworks",
     icon: "⚙️",
     skills: [
-      { name: "Java", level: 90 },
-      { name: "Spring Boot", level: 85 },
-      { name: "REST APIs", level: 90 },
-      { name: "JWT", level: 80 },
-      { name: "MapStruct", level: 75 },
+      { name: "Spring Boot", level: 90 },
+      { name: "React", level: 88 },
+      { name: "TanStack Query", level: 84 },
+      { name: "Tailwind CSS", level: 86 },
+      { name: "OAuth 2.0", level: 82 },
     ],
     color: "#60a5fa",
     gradient: "from-[#60a5fa] to-[#34d399]",
   },
   {
-    title: "Database",
+    title: "Databases",
     icon: "🗃️",
     skills: [
-      { name: "PostgreSQL", level: 85 },
-      { name: "MySQL", level: 80 },
-      { name: "MongoDB", level: 70 },
-      { name: "Redis", level: 65 },
+      { name: "PostgreSQL", level: 87 },
+      { name: "MySQL", level: 82 },
+      { name: "Relational Schema Design", level: 85 },
+      { name: "Data Modeling", level: 84 },
     ],
     color: "#34d399",
     gradient: "from-[#34d399] to-[#fbbf24]",
   },
   {
-    title: "Tools & Others",
+    title: "DevOps & Core",
     icon: "🛠️",
     skills: [
       { name: "Git", level: 90 },
-      { name: "Docker", level: 70 },
-      { name: "AWS", level: 65 },
-      { name: "DSA", level: 85 },
-      { name: "System Design", level: 75 },
+      { name: "CI/CD Pipelines", level: 88 },
+      { name: "Azure DevOps", level: 82 },
+      { name: "AWS (EC2)", level: 80 },
+      { name: "System Design", level: 84 },
     ],
     color: "#fbbf24",
     gradient: "from-[#fbbf24] to-[#a78bfa]",
@@ -66,21 +60,23 @@ const skillCategories = [
 ];
 
 const allSkills = [
-  "React",
-  "TypeScript",
   "Java",
+  "JavaScript",
+  "TypeScript",
+  "SQL",
   "Spring Boot",
-  "PostgreSQL",
-  "Next.js",
+  "React",
+  "TanStack Query",
   "Tailwind CSS",
+  "OAuth 2.0",
+  "PostgreSQL",
+  "MySQL",
   "REST APIs",
-  "Docker",
-  "AWS",
+  "Azure DevOps",
+  "AWS (EC2)",
   "Git",
-  "MongoDB",
-  "Redis",
   "System Design",
-  "DSA",
+  "OOP",
 ];
 
 function SkillBar({
@@ -130,7 +126,7 @@ function AnimatedCounter({ value, delay }: { value: number; delay: number }) {
   const isInView = useInView(ref, { once: true });
   const [count, setCount] = useState(0);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (isInView) {
       const timer = setTimeout(() => {
         let start = 0;
@@ -157,8 +153,6 @@ function AnimatedCounter({ value, delay }: { value: number; delay: number }) {
 
   return <span ref={ref}>{count}</span>;
 }
-
-import React from "react";
 
 export default function Skills() {
   const ref = useRef(null);
@@ -195,8 +189,8 @@ export default function Skills() {
             Technologies I work with
           </h2>
           <p className="text-[#a1a1aa] max-w-2xl mx-auto">
-            I love building things with modern technologies. Here&apos;s my
-            toolkit for creating scalable applications.
+            Built from production backend ownership and full-stack product
+            development across enterprise platforms.
           </p>
         </motion.div>
 
@@ -208,10 +202,10 @@ export default function Skills() {
           className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16"
         >
           {[
-            { label: "Technologies", value: 15, suffix: "+" },
-            { label: "Projects Built", value: 10, suffix: "+" },
-            { label: "Years Coding", value: 4, suffix: "+" },
-            { label: "Problems Solved", value: 500, suffix: "+" },
+            { label: "Years Shipping Code", value: 2, suffix: "+" },
+            { label: "Integration Tests", value: 100, suffix: "+" },
+            { label: "Coverage Increase", value: 35, suffix: "%" },
+            { label: "CI/CD Time Cut", value: 60, suffix: "%" },
           ].map((stat, index) => (
             <motion.div
               key={stat.label}
@@ -242,13 +236,13 @@ export default function Skills() {
               onClick={() => setActiveCategory(index)}
               className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
                 activeCategory === index
-                  ? "bg-gradient-to-r text-[#0a0a0a]"
+                  ? "bg-linear-to-r text-[#0a0a0a]"
                   : "bg-[#141414] border border-[#262626] text-[#a1a1aa] hover:text-[#fafafa] hover:border-[#363636]"
               }`}
               style={
                 activeCategory === index
                   ? {
-                      background: `linear-gradient(135deg, ${category.color}, ${skillCategories[(index + 1) % 4].color})`,
+                      background: `linear-gradient(135deg, ${category.color}, ${skillCategories[(index + 1) % skillCategories.length].color})`,
                     }
                   : {}
               }

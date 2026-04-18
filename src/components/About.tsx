@@ -17,11 +17,11 @@ export default function About() {
   const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
 
   const quickFacts = [
-    { label: "Location", value: "India", icon: "📍" },
-    { label: "Education", value: "NIT Karnataka", icon: "🎓" },
-    { label: "Role", value: "Full Stack Dev", icon: "💻" },
+    { label: "Location", value: "Bangalore, India", icon: "📍" },
+    { label: "Education", value: "NITK Surathkal", icon: "🎓" },
+    { label: "Role", value: "Software Engineer 1", icon: "💻" },
     { label: "Company", value: "o9 Solutions", icon: "🏢" },
-    { label: "Focus", value: "Clean Code", icon: "✨" },
+    { label: "Focus", value: "Performance + Ownership", icon: "✨" },
   ];
 
   return (
@@ -76,8 +76,9 @@ export default function About() {
               className="relative pl-6 border-l-2 border-[#a78bfa]/50"
             >
               <p className="text-lg md:text-xl text-[#fafafa] leading-relaxed">
-                I&apos;m a Full Stack Developer passionate about crafting
-                digital experiences that are both beautiful and functional.
+                Software Engineer who prioritizes depth over speed, focused on
+                performance-driven design and end-to-end ownership across
+                enterprise infrastructure and full-stack product development.
               </p>
             </motion.div>
 
@@ -90,18 +91,17 @@ export default function About() {
             >
               <div className="bg-[#141414]/50 border border-[#262626] rounded-2xl p-6 hover:border-[#363636] transition-colors">
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#a78bfa]/20 to-[#60a5fa]/20 flex items-center justify-center flex-shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-linear-to-br from-[#a78bfa]/20 to-[#60a5fa]/20 flex items-center justify-center shrink-0">
                     <span className="text-xl">🎓</span>
                   </div>
                   <div>
                     <h3 className="font-semibold mb-2">The Beginning</h3>
                     <p className="text-[#a1a1aa] text-sm leading-relaxed">
                       My journey started at{" "}
-                      <span className="text-[#a78bfa]">NIT Karnataka</span>,
-                      where I discovered my love for problem-solving and
-                      building things that make a difference. Four years of deep
-                      diving into computer science fundamentals shaped how I
-                      think about code today.
+                      <span className="text-[#a78bfa]">NITK Surathkal</span>,
+                      where I built a strong foundation in computer science,
+                      DSA, and system-level thinking that now drives my
+                      production engineering decisions.
                     </p>
                   </div>
                 </div>
@@ -109,17 +109,18 @@ export default function About() {
 
               <div className="bg-[#141414]/50 border border-[#262626] rounded-2xl p-6 hover:border-[#363636] transition-colors">
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#60a5fa]/20 to-[#34d399]/20 flex items-center justify-center flex-shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-linear-to-br from-[#60a5fa]/20 to-[#34d399]/20 flex items-center justify-center shrink-0">
                     <span className="text-xl">🚀</span>
                   </div>
                   <div>
                     <h3 className="font-semibold mb-2">Growth at Scale</h3>
                     <p className="text-[#a1a1aa] text-sm leading-relaxed">
-                      Interning at{" "}
-                      <span className="text-[#60a5fa]">Amazon, Bangalore</span>{" "}
-                      taught me what it means to build at scale. Working with
-                      world-class engineers exposed me to best practices that I
-                      carry with me today.
+                      During my internship at{" "}
+                      <span className="text-[#60a5fa]">Amazon</span>, I
+                      benchmarked cryptographic libraries for AWS Aurora and
+                      contributed to a path that reduced processing cycles per
+                      byte by roughly 29% with measurable read/write latency
+                      gains.
                     </p>
                   </div>
                 </div>
@@ -127,17 +128,17 @@ export default function About() {
 
               <div className="bg-[#141414]/50 border border-[#262626] rounded-2xl p-6 hover:border-[#363636] transition-colors">
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#34d399]/20 to-[#fbbf24]/20 flex items-center justify-center flex-shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-linear-to-br from-[#34d399]/20 to-[#fbbf24]/20 flex items-center justify-center shrink-0">
                     <span className="text-xl">💼</span>
                   </div>
                   <div>
                     <h3 className="font-semibold mb-2">Current Chapter</h3>
                     <p className="text-[#a1a1aa] text-sm leading-relaxed">
-                      Now at{" "}
-                      <span className="text-[#34d399]">o9 Solutions</span>,
-                      I&apos;m building impactful applications as a Full Stack
-                      Developer. Every day brings new challenges and
-                      opportunities to grow.
+                      At <span className="text-[#34d399]">o9 Solutions</span>, I
+                      build core backend features used by Apple, Nike, and
+                      Samsung, while improving platform reliability with
+                      large-scale testing, CI optimizations, and a
+                      hackathon-winning migration utility.
                     </p>
                   </div>
                 </div>
@@ -149,12 +150,12 @@ export default function About() {
               initial={{ opacity: 0, y: 40 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.5 }}
-              className="flex items-center gap-4 p-4 rounded-xl bg-gradient-to-r from-[#a78bfa]/5 to-[#60a5fa]/5 border border-[#262626]"
+              className="flex items-center gap-4 p-4 rounded-xl bg-linear-to-r from-[#a78bfa]/5 to-[#60a5fa]/5 border border-[#262626]"
             >
               <span className="text-2xl">🌸</span>
               <p className="text-sm text-[#a1a1aa]">
-                When not coding, you&apos;ll find me appreciating Korean
-                aesthetics, practicing DSA, or crafting crochet flowers.
+                I value depth over speed and like taking complex systems from
+                idea to production with measurable outcomes.
               </p>
             </motion.div>
           </div>
@@ -169,7 +170,7 @@ export default function About() {
               <TiltCard>
                 <div className="bg-[#141414] border border-[#262626] rounded-2xl p-6 relative overflow-hidden">
                   {/* Decorative corner */}
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-[#a78bfa]/10 to-transparent rounded-bl-full" />
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-linear-to-bl from-[#a78bfa]/10 to-transparent rounded-bl-full" />
 
                   <h3 className="text-lg font-semibold mb-6 flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-[#a78bfa]" />
@@ -238,15 +239,15 @@ export default function About() {
                     <span className="text-[#34d399]">&quot;Maitry&quot;</span>,
                   </p>
                   <p className="pl-4">
-                    <span className="text-[#60a5fa]">passion</span>:{" "}
+                    <span className="text-[#60a5fa]">focus</span>:{" "}
                     <span className="text-[#34d399]">
-                      &quot;Clean Code&quot;
+                      &quot;Performance + Ownership&quot;
                     </span>
                     ,
                   </p>
                   <p className="pl-4">
-                    <span className="text-[#60a5fa]">coffee</span>:{" "}
-                    <span className="text-[#fbbf24]">Infinity</span>
+                    <span className="text-[#60a5fa]">experience</span>:{" "}
+                    <span className="text-[#fbbf24]">&quot;2+ years&quot;</span>
                   </p>
                   <p>{"}"};</p>
                 </div>
