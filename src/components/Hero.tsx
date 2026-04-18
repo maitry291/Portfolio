@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useEffect, useState, useRef } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import MagneticButton from "./MagneticButton";
 
 const roles = [
@@ -12,7 +12,7 @@ const roles = [
 ];
 
 // Character animation component
-function AnimatedText({
+const AnimatedText = memo(function AnimatedText({
   text,
   className = "",
 }: {
@@ -62,10 +62,10 @@ function AnimatedText({
       ))}
     </motion.span>
   );
-}
+});
 
 // Floating shapes for visual interest
-function FloatingShapes() {
+const FloatingShapes = memo(function FloatingShapes() {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
       {/* Geometric shapes */}
@@ -127,12 +127,56 @@ function FloatingShapes() {
       </motion.div>
     </div>
   );
-}
+});
 
-export default function Hero() {
+function TypingRole({ roles }: { roles: string[] }) {
   const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentRole = roles[currentRoleIndex];
+    let delay = isDeleting ? 70 : 120;
+
+    if (!isDeleting && displayedText.length === currentRole.length) {
+      delay = 1400;
+    }
+
+    const timeout = window.setTimeout(() => {
+      if (!isDeleting) {
+        if (displayedText.length < currentRole.length) {
+          setDisplayedText(currentRole.slice(0, displayedText.length + 1));
+        } else {
+          setIsDeleting(true);
+        }
+      } else if (displayedText.length > 0) {
+        setDisplayedText(displayedText.slice(0, -1));
+      } else {
+        setIsDeleting(false);
+        setCurrentRoleIndex((prev) => (prev + 1) % roles.length);
+      }
+    }, delay);
+
+    return () => window.clearTimeout(timeout);
+  }, [currentRoleIndex, displayedText, isDeleting, roles]);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.6, delay: 0.8 }}
+      className="text-xl md:text-2xl lg:text-3xl text-[#a1a1aa] mb-8 h-10 font-mono"
+    >
+      <span className="text-[#a78bfa]">const</span>{" "}
+      <span className="text-[#fafafa]">role</span>{" "}
+      <span className="text-[#a78bfa]">=</span>{" "}
+      <span className="text-[#34d399]">&quot;{displayedText}&quot;</span>
+      <span className="typing-cursor" />
+    </motion.div>
+  );
+}
+
+export default function Hero() {
   const ref = useRef(null);
 
   const { scrollYProgress } = useScroll({
@@ -143,31 +187,6 @@ export default function Hero() {
   const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
   const scale = useTransform(scrollYProgress, [0, 0.5], [1, 0.8]);
   const y = useTransform(scrollYProgress, [0, 0.5], [0, 100]);
-
-  useEffect(() => {
-    const currentRole = roles[currentRoleIndex];
-    const timeout = setTimeout(
-      () => {
-        if (!isDeleting) {
-          if (displayedText.length < currentRole.length) {
-            setDisplayedText(currentRole.slice(0, displayedText.length + 1));
-          } else {
-            setTimeout(() => setIsDeleting(true), 2000);
-          }
-        } else {
-          if (displayedText.length > 0) {
-            setDisplayedText(displayedText.slice(0, -1));
-          } else {
-            setIsDeleting(false);
-            setCurrentRoleIndex((prev) => (prev + 1) % roles.length);
-          }
-        }
-      },
-      isDeleting ? 50 : 100,
-    );
-
-    return () => clearTimeout(timeout);
-  }, [displayedText, isDeleting, currentRoleIndex]);
 
   return (
     <section
@@ -180,22 +199,6 @@ export default function Hero() {
         style={{ opacity, scale, y }}
         className="relative z-10 max-w-5xl mx-auto text-center"
       >
-        {/* Status badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 20, scale: 0.9 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#262626] bg-[#141414]/50 backdrop-blur-sm mb-8"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#34d399] opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#34d399]"></span>
-          </span>
-          <span className="text-sm text-[#a1a1aa]">
-            Available for opportunities
-          </span>
-        </motion.div>
-
         {/* Main heading with character animation */}
         <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 tracking-tight">
           <AnimatedText text="Maitry " />
@@ -205,18 +208,7 @@ export default function Hero() {
         </h1>
 
         {/* Typing effect role */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="text-xl md:text-2xl lg:text-3xl text-[#a1a1aa] mb-8 h-10 font-mono"
-        >
-          <span className="text-[#a78bfa]">const</span>{" "}
-          <span className="text-[#fafafa]">role</span>{" "}
-          <span className="text-[#a78bfa]">=</span>{" "}
-          <span className="text-[#34d399]">&quot;{displayedText}&quot;</span>
-          <span className="typing-cursor" />
-        </motion.div>
+        <TypingRole roles={roles} />
 
         {/* Description with line */}
         <motion.div

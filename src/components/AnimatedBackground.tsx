@@ -1,8 +1,10 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 export default function AnimatedBackground() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <div className="fixed inset-0 -z-10 overflow-hidden">
       {/* Gradient mesh */}
@@ -10,60 +12,84 @@ export default function AnimatedBackground() {
 
       {/* Animated gradient orbs */}
       <motion.div
-        className="absolute top-1/4 left-1/4 w-[600px] h-[600px] rounded-full opacity-30"
+        className="absolute top-1/4 left-1/4 w-130 h-130 rounded-full opacity-25 will-change-transform"
         style={{
           background:
             "radial-gradient(circle, rgba(167, 139, 250, 0.15) 0%, transparent 70%)",
-          filter: "blur(60px)",
+          filter: "blur(46px)",
         }}
-        animate={{
-          x: [0, 100, 50, 0],
-          y: [0, -50, 100, 0],
-          scale: [1, 1.1, 0.9, 1],
-        }}
-        transition={{
-          duration: 20,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
+        animate={
+          reduceMotion
+            ? undefined
+            : {
+                x: [0, 80, 40, 0],
+                y: [0, -40, 80, 0],
+                scale: [1, 1.08, 0.94, 1],
+              }
+        }
+        transition={
+          reduceMotion
+            ? undefined
+            : {
+                duration: 24,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }
+        }
       />
 
       <motion.div
-        className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] rounded-full opacity-20"
+        className="absolute bottom-1/4 right-1/4 w-105 h-105 rounded-full opacity-18 will-change-transform"
         style={{
           background:
             "radial-gradient(circle, rgba(96, 165, 250, 0.15) 0%, transparent 70%)",
-          filter: "blur(60px)",
+          filter: "blur(42px)",
         }}
-        animate={{
-          x: [0, -80, -20, 0],
-          y: [0, 80, -40, 0],
-          scale: [1, 0.9, 1.1, 1],
-        }}
-        transition={{
-          duration: 25,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
+        animate={
+          reduceMotion
+            ? undefined
+            : {
+                x: [0, -60, -10, 0],
+                y: [0, 60, -30, 0],
+                scale: [1, 0.94, 1.06, 1],
+              }
+        }
+        transition={
+          reduceMotion
+            ? undefined
+            : {
+                duration: 28,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }
+        }
       />
 
       <motion.div
-        className="absolute top-1/2 left-1/2 w-[400px] h-[400px] rounded-full opacity-10"
+        className="absolute top-1/2 left-1/2 w-80 h-80 rounded-full opacity-10 will-change-transform"
         style={{
           background:
             "radial-gradient(circle, rgba(52, 211, 153, 0.15) 0%, transparent 70%)",
-          filter: "blur(60px)",
+          filter: "blur(36px)",
         }}
-        animate={{
-          x: [0, 60, -60, 0],
-          y: [0, -80, 40, 0],
-          scale: [1, 1.2, 0.8, 1],
-        }}
-        transition={{
-          duration: 30,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
+        animate={
+          reduceMotion
+            ? undefined
+            : {
+                x: [0, 40, -40, 0],
+                y: [0, -50, 25, 0],
+                scale: [1, 1.12, 0.9, 1],
+              }
+        }
+        transition={
+          reduceMotion
+            ? undefined
+            : {
+                duration: 34,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }
+        }
       />
 
       {/* Grid overlay */}

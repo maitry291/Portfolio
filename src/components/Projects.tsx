@@ -4,6 +4,7 @@ import {
   motion,
   useInView,
   useMotionValue,
+  useReducedMotion,
   useSpring,
   useTransform,
 } from "framer-motion";
@@ -81,12 +82,13 @@ function ProjectCard({
   isInView: boolean;
 }) {
   const cardRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
-  const mouseXSpring = useSpring(x, { stiffness: 300, damping: 30 });
-  const mouseYSpring = useSpring(y, { stiffness: 300, damping: 30 });
+  const mouseXSpring = useSpring(x, { stiffness: 220, damping: 28 });
+  const mouseYSpring = useSpring(y, { stiffness: 220, damping: 28 });
 
   const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["5deg", "-5deg"]);
   const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-5deg", "5deg"]);
@@ -94,7 +96,8 @@ function ProjectCard({
   const glareY = useTransform(mouseYSpring, [-0.5, 0.5], ["0%", "100%"]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
+    if (reduceMotion || !cardRef.current) return;
+
     const rect = cardRef.current.getBoundingClientRect();
     const xPct = (e.clientX - rect.left) / rect.width - 0.5;
     const yPct = (e.clientY - rect.top) / rect.height - 0.5;
@@ -103,6 +106,7 @@ function ProjectCard({
   };
 
   const handleMouseLeave = () => {
+    if (reduceMotion) return;
     x.set(0);
     y.set(0);
   };
@@ -125,7 +129,11 @@ function ProjectCard({
           ref={cardRef}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
-          style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+          style={
+            reduceMotion
+              ? undefined
+              : { rotateX, rotateY, transformStyle: "preserve-3d" }
+          }
           className="relative bg-linear-to-br from-[#141414] to-[#0a0a0a] border border-[#262626] rounded-3xl p-8 md:p-10 overflow-hidden group hover:border-[#363636] transition-colors duration-500"
         >
           {/* Animated gradient border on hover */}
@@ -336,7 +344,11 @@ function ProjectCard({
         ref={cardRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+        style={
+          reduceMotion
+            ? undefined
+            : { rotateX, rotateY, transformStyle: "preserve-3d" }
+        }
         className="relative bg-[#141414] border border-[#262626] rounded-2xl p-6 h-full group hover:border-[#363636] transition-all duration-300 overflow-hidden"
       >
         {/* Hover glow */}
