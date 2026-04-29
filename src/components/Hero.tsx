@@ -15,9 +15,11 @@ const roles = [
 const AnimatedText = memo(function AnimatedText({
   text,
   className = "",
+  disableTransforms = false,
 }: {
   text: string;
   className?: string;
+  disableTransforms?: boolean;
 }) {
   const letters = text.split("");
 
@@ -29,19 +31,42 @@ const AnimatedText = memo(function AnimatedText({
     },
   };
 
-  const child = {
-    hidden: { opacity: 0, y: 50, rotateX: -90 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      rotateX: 0,
-      transition: {
-        type: "spring" as const,
-        damping: 12,
-        stiffness: 100,
-      },
-    },
-  };
+  const child = disableTransforms
+    ? {
+        hidden: { opacity: 0 },
+        visible: { opacity: 1, transition: { duration: 0.2 } },
+      }
+    : {
+        hidden: { opacity: 0, y: 50, rotateX: -90 },
+        visible: {
+          opacity: 1,
+          y: 0,
+          rotateX: 0,
+          transition: {
+            type: "spring" as const,
+            damping: 12,
+            stiffness: 100,
+          },
+        },
+      };
+
+  // If transforms are disabled, render plain spans to avoid any animation-produced
+  // transform styles that can break background-clip on some WebKit browsers.
+  if (disableTransforms) {
+    return (
+      <span className={`inline-flex ${className}`}>
+        {letters.map((letter, index) => (
+          <span
+            key={index}
+            className={`inline-block ${className}`}
+            style={{ transformOrigin: "bottom" }}
+          >
+            {letter === " " ? "\u00A0" : letter}
+          </span>
+        ))}
+      </span>
+    );
+  }
 
   return (
     <motion.span
@@ -54,7 +79,7 @@ const AnimatedText = memo(function AnimatedText({
         <motion.span
           key={index}
           variants={child}
-          className="inline-block"
+          className={`inline-block ${className}`}
           style={{ transformOrigin: "bottom" }}
         >
           {letter === " " ? "\u00A0" : letter}
@@ -202,9 +227,11 @@ export default function Hero() {
         {/* Main heading with character animation */}
         <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 tracking-tight">
           <AnimatedText text="Maitry " />
-          <span className="gradient-text">
-            <AnimatedText text="Makwana" />
-          </span>
+          <AnimatedText
+            text="Makwana"
+            className="gradient-text"
+            disableTransforms
+          />
         </h1>
 
         {/* Typing effect role */}
